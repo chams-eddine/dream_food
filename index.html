@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم دريم فود | Dream Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- تنسيقات عامة --- */
+        :root {
+            --primary-color: #e67e22; /* لون برتقالي فاتح للشهية */
+            --secondary-color: #2c3e50; /* لون داكن للاحترافية */
+            --bg-color: #f4f4f4;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+
+        /* --- شريط التنقل (Navbar) --- */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-order {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn-order:hover {
+            background: #d35400;
+        }
+
+        /* --- القسم الرئيسي (Hero) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 70px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+        
+        .hero-btn {
+            padding: 15px 30px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- قسم من نحن (About) --- */
+        .section { padding: 80px 0; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+        .section-title div {
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .about-text, .about-img { flex: 1; min-width: 300px; }
+        .about-img img { border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* --- قائمة الطعام (Menu) --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover { transform: translateY(-5px); }
+
+        .menu-item img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        /* --- الحجز والطلب (Contact/Order) --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: #1a252f; }
+
+        /* --- التذييل (Footer) --- */
+        footer {
+            background: var(--secondary-color);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* --- للموبايل --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* يمكن إضافة قائمة منسدلة هنا */
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">دريم فود 🍴</a>
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#menu">قائمة الطعام</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                <a href="#contact" class="btn-order">احجز طاولتك</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>أهلاً بك في عالم المذاق الأصيل</h1>
+            <p>في دريم فود، نقدم لك تجربة طعام لا تُنسى بأيدي أمهر الطهاة</p>
+            <button class="hero-btn" onclick="location.href='#menu'">تصفح القائمة</button>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>قصتنا</h2>
+                <div></div>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="داخل المطعم">
+                </div>
+                <div class="about-text">
+                    <h3>شغف في كل طبق</h3>
+                    <p>تأسس مطعم "دريم فود" ليكون الوجهة الأولى لعشاق الطعام الفاخر. نحن نستخدم أجود المكونات الطازجة يومياً لضمان تقديم أطباق صحية ولذيذة.</p>
+                    <p>فريقنا يتكون من طهاة محترفين يجمعون بين الوصفات التقليدية واللمسات العصرية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section" style="background-color: #fff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>أطباقنا المميزة</h2>
+                <div></div>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="سلطة">
+                    <h3>سلطة دريم فود</h3>
+                    <p>تشكيلة من الخضروات الطازجة مع صلصة الشيف الخاصة.</p>
+                    <div class="price">15.00 ريال</div>
+                    <a href="#contact" class="btn-order" style="padding: 5px 15px; font-size: 0.9rem;">اطلب الآن</a>
+                </div>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="برجر">
+                    <h3>برجر اللحم الكلاسيكي</h3>
+                    <p>قطعة لحم مشوية على الفحم مع الجبن السويسري.</p>
+                    <div class="price">25.00 ريال</div>
+                    <a href="#contact" class="btn-order" style="padding: 5px 15px; font-size: 0.9rem;">اطلب الآن</a>
+                </div>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ستيك">
+                    <h3>ستيك فاخر</h3>
+                    <p>شريحة ستيك متبلة بعناية تقدم مع البطاطس المهروسة.</p>
+                    <div class="price">55.00 ريال</div>
+                    <a href="#contact" class="btn-order" style="padding: 5px 15px; font-size: 0.9rem;">اطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>احجز طاولتك أو اطلب الآن</h2>
+                <div></div>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="alert('شكراً لك! تم استلام طلبك وسيتم التواصل معك قريباً.'); return false;">
+                    <div class="form-group">
+                        <input type="text" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="رقم الهاتف" required>
+                    </div>
+                    <div class="form-group">
+                        <select>
+                            <option>حجز طاولة</option>
+                            <option>طلب توصيل خارجي</option>
+                            <option>استفسار عام</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="تفاصيل الطلب أو الملاحظات"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2025 مطعم دريم فود</p>
+    </footer>
+
+</body>
+</html>
